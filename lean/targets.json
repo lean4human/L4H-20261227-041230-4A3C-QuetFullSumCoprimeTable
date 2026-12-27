@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "33e5d4f61dfe0ca0b818b20e0132a26b0876823153c924740d6bae08009f0cfe",
-      "source": {
-        "revision": "2b8582a900e3da0dab2128622656100c85e3ee5c",
-        "path": "README.md",
-        "sha256": "c594ecfe3f78eeb93b43f78a20904ac05a4fa919da4cb9be754abc188ac8145e",
-        "authors": [
-          "Leroy Quet",
-          "Ray Chandler"
-        ],
-        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines two through five, the printed list and the full sum rule, with offset one on line twelve.",
-        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table that month and supplied the program. Michael De Vlieger provided a longer table in April 2024."
-      },
       "reading": {
         "en": {
           "statement": "For Quet’s sequence using the reduced residues of the sum of all previous terms, the ordered values $a(1),\\ldots,a(70)$ are\n$$\\begin{gathered}\n1, 2, 3, 4, 5, 9, 6, \\\\\n8, 16, 12, 11, 7, 14, 28, \\\\\n18, 24, 21, 27, 32, 31, 81, \\\\\n10, 20, 13, 169, 22, 33, 19, \\\\\n17, 39, 26, 49, 37, 44, 36, \\\\\n48, 54, 64, 25, 35, 40, 29, \\\\\n41, 15, 45, 30, 50, 80, 58, \\\\\n52, 60, 72, 47, 1369, 42, 56, \\\\\n98, 59, 57, 38, 76, 62, 116, \\\\\n128, 75, 87, 23, 115, 46, 91\n\\end{gathered}$$",
@@ -36,7 +23,44 @@
           "title": "Quet 累加和互素数列的前七十项",
           "value": "逐项核对 Quet 和 Chandler 所列的七十项及其顺序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Include the first term, followed by sixty-nine applications of the recurrence. The additional output of the program is outside the printed list.",
+        "correspondence": {
+          "conclusion": "All seventy values agree with the corresponding positive positions in the sequence.",
+          "correspondence": "Every update adds all earlier terms to form one sum. The test interval is inclusive and coprimality with the sum selects exactly the required numbers. The candidate is positive, unused anywhere and coprime to each test number. A prime above the sum and all earlier entries qualifies, so the natural infimum selects the least eligible value. Prepending it makes it the head at the new length. The default head is never used at positive lengths. A successful zero-based lookup selects the term one position higher. The length check fixes the complete range of the printed list.",
+          "definitions": "All term indices and candidates are positive integers. The list for a prefix contains all its entries in reverse order. Its sum includes every earlier entry once. The test numbers are positive and bounded by that sum, while a candidate may exceed it.",
+          "hypotheses": "Start with $a(1)=1$. At every integer $n\\ge2$ form the sum of all preceding terms and its reduced residues\n$$s=\\sum_{i=1}^{n-1}a(i),\\qquad R(s)=\\{r\\in\\mathbb Z:1\\le r\\le s,\\ \\gcd(r,s)=1\\}.$$\nLet $a(n)$ be the least positive integer $k$ absent from $a(1),\\ldots,a(n-1)$ such that $\\gcd(r,k)=1$ for every $r\\in R(s)$. Only $r$ is bounded by $s$. The candidate $k$ may share factors with $s$. A prime larger than $s$ is always available.",
+          "reviewer": "site-review-xo8DUgQjYW__Fi_Lec3xBZbRevVHkccrgFR_rPIerQg",
+          "scope": "Include the first term, followed by sixty-nine applications of the recurrence. The additional output of the program is outside the printed list.",
+          "source_statement": "For Quet’s sequence using the reduced residues of the sum of all previous terms, the ordered values $a(1),\\ldots,a(70)$ are\n$$\\begin{gathered}\n1, 2, 3, 4, 5, 9, 6, \\\\\n8, 16, 12, 11, 7, 14, 28, \\\\\n18, 24, 21, 27, 32, 31, 81, \\\\\n10, 20, 13, 169, 22, 33, 19, \\\\\n17, 39, 26, 49, 37, 44, 36, \\\\\n48, 54, 64, 25, 35, 40, 29, \\\\\n41, 15, 45, 30, 50, 80, 58, \\\\\n52, 60, 72, 47, 1369, 42, 56, \\\\\n98, 59, 57, 38, 76, 62, 116, \\\\\n128, 75, 87, 23, 115, 46, 91\n\\end{gathered}$$"
+        },
+        "dependencies": "Natural numbers, coprimality, addition, finite lists, membership, recursion, infimum of a nonempty set of natural numbers, least elements, prime divisors and existence of arbitrarily large primes.",
+        "domains": "All term indices and candidates are positive integers. The list for a prefix contains all its entries in reverse order. Its sum includes every earlier entry once. The test numbers are positive and bounded by that sum, while a candidate may exceed it.",
+        "evidence": {
+          "audit_sha256": "c1e2cfc781cd3fec361f9f8ee3980d8184add1369f905c65356be8db38b57fbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70530a6c9393cd66a52f959fd0a2f2a2e161b0b8c7722e112e3be36a29b27fc7"
+        },
+        "nonvacuity": "The list is explicit and nonempty. The first entry is one, the eighth is eight and the last is ninety-one.",
+        "preparer": "site-publication-2b8582a900e3da0dab2128622656100c85e3ee5c",
+        "reviewer": "site-review-xo8DUgQjYW__Fi_Lec3xBZbRevVHkccrgFR_rPIerQg",
+        "source_sha256": "c594ecfe3f78eeb93b43f78a20904ac05a4fa919da4cb9be754abc188ac8145e",
+        "target_digest": "33e5d4f61dfe0ca0b818b20e0132a26b0876823153c924740d6bae08009f0cfe"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet",
+          "Ray Chandler"
+        ],
+        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines two through five, the printed list and the full sum rule, with offset one on line twelve.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table that month and supplied the program. Michael De Vlieger provided a longer table in April 2024.",
+        "revision": "2b8582a900e3da0dab2128622656100c85e3ee5c",
+        "sha256": "c594ecfe3f78eeb93b43f78a20904ac05a4fa919da4cb9be754abc188ac8145e"
+      },
+      "state": "ready",
+      "target_digest": "33e5d4f61dfe0ca0b818b20e0132a26b0876823153c924740d6bae08009f0cfe"
     }
   }
 }
