@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-041230-4A3C-QuetFullSumCoprimeTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "33e5d4f61dfe0ca0b818b20e0132a26b0876823153c924740d6bae08009f0cfe",
+      "source": {
+        "revision": "2b8582a900e3da0dab2128622656100c85e3ee5c",
+        "path": "README.md",
+        "sha256": "c594ecfe3f78eeb93b43f78a20904ac05a4fa919da4cb9be754abc188ac8145e",
+        "authors": [
+          "Leroy Quet",
+          "Ray Chandler"
+        ],
+        "locator": "Leroy Quet, OEIS A124652, revision sixteen, lines two through five, the printed list and the full sum rule, with offset one on line twelve.",
+        "prior_credit": "Leroy Quet introduced the sequence in December 2006. Ray Chandler extended the table that month and supplied the program. Michael De Vlieger provided a longer table in April 2024."
+      },
+      "reading": {
+        "en": {
+          "statement": "For Quet’s sequence using the reduced residues of the sum of all previous terms, the ordered values $a(1),\\ldots,a(70)$ are\n$$\\begin{gathered}\n1, 2, 3, 4, 5, 9, 6, \\\\\n8, 16, 12, 11, 7, 14, 28, \\\\\n18, 24, 21, 27, 32, 31, 81, \\\\\n10, 20, 13, 169, 22, 33, 19, \\\\\n17, 39, 26, 49, 37, 44, 36, \\\\\n48, 54, 64, 25, 35, 40, 29, \\\\\n41, 15, 45, 30, 50, 80, 58, \\\\\n52, 60, 72, 47, 1369, 42, 56, \\\\\n98, 59, 57, 38, 76, 62, 116, \\\\\n128, 75, 87, 23, 115, 46, 91\n\\end{gathered}$$",
+          "title": "The first seventy terms of Quet’s cumulative sum coprimality sequence",
+          "value": "Check the seventy entries printed by Quet and Chandler in their original order."
+        },
+        "zh": {
+          "statement": "Quet 根据此前全部项之和的简化剩余系选数，得到的 $a(1),\\ldots,a(70)$ 按行依次为\n$$\\begin{gathered}\n1, 2, 3, 4, 5, 9, 6, \\\\\n8, 16, 12, 11, 7, 14, 28, \\\\\n18, 24, 21, 27, 32, 31, 81, \\\\\n10, 20, 13, 169, 22, 33, 19, \\\\\n17, 39, 26, 49, 37, 44, 36, \\\\\n48, 54, 64, 25, 35, 40, 29, \\\\\n41, 15, 45, 30, 50, 80, 58, \\\\\n52, 60, 72, 47, 1369, 42, 56, \\\\\n98, 59, 57, 38, 76, 62, 116, \\\\\n128, 75, 87, 23, 115, 46, 91\n\\end{gathered}$$",
+          "title": "Quet 累加和互素数列的前七十项",
+          "value": "逐项核对 Quet 和 Chandler 所列的七十项及其顺序。"
+        }
+      }
+    }
+  }
 }
